@@ -1,6 +1,6 @@
 A licensed, multi-surface cloud CMS for streaming and video.
 
-Elninjo manages streaming content and articles, and delivers them across multiple domains and a mobile client from a single CMS. One backend serves every surface — web domains and app alike.
+Elninjo manages streaming content and articles and video, and delivers them across multiple domains and a mobile client from a single CMS. One backend serves every surface — web domains and app alike.
 Architecture
 text
 
