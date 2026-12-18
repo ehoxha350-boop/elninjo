@@ -25,8 +25,7 @@ Release
 
     Version: v1.0.0 (GitHub tag)
 
-    License: [fill in — e.g. MIT / custom free license]
-
+GNU Lesser General Public License v2.1
     Status: released; audience analytics being finalized (duplicate event firing under fix)
 
 A licensed, multi-surface cloud CMS for streaming and video.
