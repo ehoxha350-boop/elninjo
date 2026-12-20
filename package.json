@@ -2,10 +2,12 @@
   "name": "elninjo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "webpack",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --test"
   },
   "devDependencies": {
     "webpack": "^5.113.0",
