@@ -13,4 +13,11 @@
     "webpack-cli": "^5.1.4",
     "wrangler": "^4.0.0"
   }
+ "main": "index.js",
+  "scripts": {
+    "start": "probot run ./index.js"
+  },
+  "dependencies": {
+    "probot": "^13.0.0"
+  }
 }
