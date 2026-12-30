@@ -2,7 +2,6 @@
 import { BASE_KB, POWER_FACTOR } from "./constants.js";
 
 /**
- * Mirrors PHP: calculateCapacity($delta)
  * ∑ = 2048 × (1.7 / ∆³)
  */
 export function calculateCapacity(delta) {
