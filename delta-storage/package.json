@@ -1,0 +1,14 @@
+{
+  "name": "@elninjo/delta-storage",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./backends/memory": "./src/backends/memory.js",
+    "./backends/github": "./src/backends/github.js",
+    "./backends/filesystem": "./src/backends/filesystem.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

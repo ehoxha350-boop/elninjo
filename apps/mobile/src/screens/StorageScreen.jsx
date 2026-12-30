@@ -11,8 +11,8 @@ import {
 } from "react-native";
 import { useStorage } from "../hooks/useStorage";
 
-export default function StorageScreen() {
-  const { store, capacity, busy, lastRef } = useStorage();
+export default function StorageScreen({ backend }) {
+  const { store, capacity, busy, lastRef } = useStorage(backend);
   const [text, setText] = useState("Hello Delta Storage!");
 
   const cap8 = capacity(8);

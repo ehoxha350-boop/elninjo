@@ -1,4 +1,3 @@
-// packages/delta-storage/src/storage.js
 import { DEFAULT_CONFIG, STORAGE_TYPE } from "./constants.js";
 import { calculateCapacity } from "./capacity.js";
 import { determineStorageType } from "./routing.js";
@@ -122,7 +121,35 @@ export class DeltaScaledStorageSystem {
 
     ref.access_count = (ref.access_count || 0) + 1;
     await this.backend.saveReference(ref);
-    return ref;
+
+    if (ref.storage_type === STORAGE_TYPE.INTERNAL) {
+      const match = /^internal:\/\/(.+)$/.exec(ref.storage_location);
+      if (!match) throw new Error("Invalid internal storage location");
+      const row = await this.backend.getInternal(match[1]);
+      if (!row) throw new Error("Internal data not found");
+      const processedBlocks = JSON.parse(row.blocks_json);
+      const chunks = processedBlocks.map((block) => {
+        const restored = reverseIntensiveProcessing(
+          base64ToBytes(block.data),
+          ref.delta_applied
+        );
+        return restored.subarray(0, block.original_size);
+      });
+      const size = chunks.reduce((total, chunk) => total + chunk.length, 0);
+      const data = new Uint8Array(size);
+      let offset = 0;
+      for (const chunk of chunks) {
+        data.set(chunk, offset);
+        offset += chunk.length;
+      }
+      return data;
+    }
+
+    const match = /^external:\/\/(.+)$/.exec(ref.storage_location);
+    if (!match) throw new Error("Invalid external storage location");
+    const row = await this.backend.getExternal(match[1]);
+    if (!row) throw new Error("External data not found");
+    return decompressBytes(row.compressed_data);
   }
 
   _determineStorageClass(delta) {

@@ -1,4 +1,3 @@
-// packages/delta-storage/src/constants.js
 export const POWER_FACTOR = 2048;
 export const BASE_KB = 1.7;
 

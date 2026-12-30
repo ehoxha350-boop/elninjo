@@ -1,4 +1,3 @@
-// packages/delta-storage/src/backends/github.js
 /**
  * Stores media in a GitHub repo via Contents API.
  * Free tier: unlimited public repos, 1GB soft limit.
@@ -113,5 +112,27 @@ export class GitHubBackend {
     if (!file) return null;
     const bytes = GitHubBackend.base64ToBytes(file.content);
     return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  async getInternal(id) {
+    const path = `${this.pathPrefix}internal/${id}.json`;
+    const file = await this._getFile(path);
+    if (!file) return null;
+    const bytes = GitHubBackend.base64ToBytes(file.content);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  async getExternal(id) {
+    const dataPath = `${this.pathPrefix}external/${id}.dat`;
+    const metaPath = `${this.pathPrefix}external/${id}.meta.json`;
+    const dataFile = await this._getFile(dataPath);
+    const metaFile = await this._getFile(metaPath);
+    if (!dataFile || !metaFile) return null;
+    return {
+      ...JSON.parse(
+        new TextDecoder().decode(GitHubBackend.base64ToBytes(metaFile.content))
+      ),
+      compressed_data: GitHubBackend.base64ToBytes(dataFile.content),
+    };
   }
 }

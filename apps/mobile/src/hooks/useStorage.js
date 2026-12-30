@@ -1,6 +1,8 @@
- // apps/mobile/src/hooks/useStorage.js
 import { useCallback, useState } from "react";
-import { DeltaScaledStorageSystem, MemoryBackend } from "@yourorg/delta-storage";
+import {
+  DeltaScaledStorageSystem,
+  MemoryBackend,
+} from "../../../delta-storage/src/index.js";
 
 export function useStorage(backend) {
   const [system] = useState(

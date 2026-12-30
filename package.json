@@ -2,6 +2,7 @@
   "name": "elninjo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "build": "wrangler deploy --dry-run",
@@ -18,17 +19,4 @@
     "webpack-cli": "^5.1.4",
     "wrangler": "^4.0.0"
   }
-}
-{
-  "name": "elninjo/delta-storage",
-  "version": "1.0.0",
-  "type": "module",
-  "main": "./src/index.js",
-  "exports": {
-    ".": "./src/index.js",
-    "./backends/memory": "./src/backends/memory.js",
-    "./backends/github": "./src/backends/github.js",
-    "./backends/filesystem": "./src/backends/filesystem.js"
-  },
-  "engines": { "node": ">=18" }
 }

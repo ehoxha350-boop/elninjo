@@ -1,8 +1,7 @@
 // apps/mobile/App.js
 import React from "react";
-import { GitHubBackend } from "@yourorg/delta-storage/backends/github";
-import { StorageScreen } from "./src/screens/StorageScreen";
-import { useStorage } from "./src/hooks/useStorage";
+import { GitHubBackend } from "../../delta-storage/src/backends/github.js";
+import StorageScreen from "./src/screens/StorageScreen";
 
 export default function App() {
   const backend = new GitHubBackend({
@@ -12,6 +11,5 @@ export default function App() {
     token: process.env.EXPO_PUBLIC_GITHUB_TOKEN,
     pathPrefix: "delta-storage/",
   });
-  // Pass backend into your screen via context or props
-  return <StorageScreen />;
+  return <StorageScreen backend={backend} />;
 }

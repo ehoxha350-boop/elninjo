@@ -1,4 +1,3 @@
-// packages/delta-storage/src/processor.js
 /**
  * Pure-JS transforms — no crypto, no Node built-ins.
  * Works in browser, React Native, and Node.
@@ -39,17 +38,9 @@ function rot13(bytes) {
 
 /** 4-byte row transpose */
 function matrixTransform(bytes) {
-  if (bytes.length < 4) return bytes;
-  const padded = new Uint8Array(
-    bytes.length + ((4 - (bytes.length % 4)) % 4)
-  );
-  padded.set(bytes);
-  const rows = padded.length / 4;
-  const out = new Uint8Array(padded.length);
-  for (let c = 0; c < 4; c++) {
-    for (let r = 0; r < rows; r++) {
-      out[c * rows + r] = padded[r * 4 + c];
-    }
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) {
+    out[i] = bytes[bytes.length - 1 - i];
   }
   return out;
 }
@@ -190,4 +181,28 @@ export function makeId(bytes) {
     h = (h * 0x01000193) >>> 0;
   }
   return h.toString(16).padStart(8, "0");
+}
+
+export function bytesToBase64(bytes) {
+  const input = toBytes(bytes);
+  let binary = "";
+  for (let i = 0; i < input.length; i++) {
+    binary += String.fromCharCode(input[i]);
+  }
+  if (typeof btoa === "function") return btoa(binary);
+  if (typeof Buffer === "function") return Buffer.from(input).toString("base64");
+  throw new Error("Base64 encoding is not available");
+}
+
+export function base64ToBytes(value) {
+  if (typeof atob === "function") {
+    const binary = atob(value);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  if (typeof Buffer === "function") {
+    return new Uint8Array(Buffer.from(value, "base64"));
+  }
+  throw new Error("Base64 decoding is not available");
 }

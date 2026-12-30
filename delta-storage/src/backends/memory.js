@@ -1,4 +1,3 @@
-// packages/delta-storage/src/backends/memory.js
 export class MemoryBackend {
   constructor() {
     this.internal = [];

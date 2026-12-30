@@ -1,7 +1,6 @@
-// packages/delta-storage/src/backends/filesystem.js
 /**
  * Local filesystem backend — Node only.
- * Import via: import { FilesystemBackend } from '@yourorg/delta-storage/backends/filesystem'
+ * Import via: import { FilesystemBackend } from "@elninjo/delta-storage/backends/filesystem"
  */
 export class FilesystemBackend {
   constructor(rootDir) {
@@ -73,6 +72,34 @@ export class FilesystemBackend {
         `${dataId}.json`
       );
       return JSON.parse(await this._fs.readFile(p, "utf8"));
+    } catch {
+      return null;
+    }
+  }
+
+  async getInternal(id) {
+    await this._load();
+    try {
+      const p = this._path.join(this.rootDir, "internal", `${id}.json`);
+      return JSON.parse(await this._fs.readFile(p, "utf8"));
+    } catch {
+      return null;
+    }
+  }
+
+  async getExternal(id) {
+    await this._load();
+    try {
+      const data = await this._fs.readFile(
+        this._path.join(this.rootDir, "external", `${id}.dat`)
+      );
+      const meta = JSON.parse(
+        await this._fs.readFile(
+          this._path.join(this.rootDir, "external", `${id}.meta.json`),
+          "utf8"
+        )
+      );
+      return { ...meta, compressed_data: new Uint8Array(data) };
     } catch {
       return null;
     }

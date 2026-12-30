@@ -1,12 +1,11 @@
-// packages/delta-storage/src/capacity.js
 import { BASE_KB, POWER_FACTOR } from "./constants.js";
 
-/**
- * ∑ = 2048 × (1.7 / ∆³)
- */
 export function calculateCapacity(delta) {
-  const capacityKB = POWER_FACTOR * (BASE_KB / Math.pow(delta, 3));
+  if (!Number.isFinite(delta) || delta <= 0) {
+    throw new RangeError("delta must be a positive finite number");
+  }
 
+  const capacityKB = POWER_FACTOR * (BASE_KB / Math.pow(delta, 3));
   return {
     delta,
     capacity_kb: capacityKB,
