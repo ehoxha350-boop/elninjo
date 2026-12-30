@@ -1,5 +1,5 @@
 // packages/delta-storage/src/routing.js
-import { STORAGE_TYPE } from "./constants.js";
+import { STORAGE_TYPE } from "/constants./constants.js";
 import { calculateCapacity } from "./capacity.js";
 
 /**
