@@ -1,5 +1,5 @@
 // packages/dual-exponent/src/analyzer.js
-import { PLACEMENT } from "constants/./constants.js";
+import { PLACEMENT } from "./constants.js";
 
 const FREQ_SCORES = { high: 0.4, medium: 0.2, low: 0 };
 const VOL_SCORES = { high: 0.3, medium: 0.1, low: 0 };
