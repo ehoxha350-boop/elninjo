@@ -1,0 +1,12 @@
+{
+  "name": "@ninjo.xyz/dual-exponent",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./display": "./src/display.js",
+    "./backends/memory": "./src/backends/memory.js"
+  },
+  "engines": { "node": ">=18" }
+}
